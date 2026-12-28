@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- Get-DynatraceHostGroup filtering with -DisplayName, -Match and -EntityId
 - Get/Set-DynatraceHostMonitoringMode, Set-DynatraceHostGroupName
 - Set-DynatraceTag, Remove-DynatraceTag
 - Invoke-DynatraceQuery (DQL) with bearer token support
