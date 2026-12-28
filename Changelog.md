@@ -5,6 +5,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Get/Set-DynatraceHostMonitoringMode, Set-DynatraceHostGroupName
+- Set-DynatraceTag, Remove-DynatraceTag
+- Invoke-DynatraceQuery (DQL) with bearer token support
+- Set-DynatraceSettingsObject
+- Prod and PreProd environments with Get/Set-DynatraceActiveEnvironment
+### Changed
+- API errors are reported with Write-Error; a missing token is a terminating error
+- Query parameters are URL-encoded; paging applies to GET requests only
+### Removed
+- Private function Test-ServerResponse
 
 ## [0.1.22] - 2022-11-29
 ### Added

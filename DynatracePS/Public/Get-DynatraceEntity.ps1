@@ -1,5 +1,5 @@
 function Get-DynatraceEntity {
-<#
+    <#
     .SYNOPSIS
         Get entities in Dynatrace environment
 
@@ -36,7 +36,7 @@ function Get-DynatraceEntity {
 
         $GetParameter = @{
             entitySelector = "type(`"$Type`")"
-            pageSize = 200
+            pageSize       = 200
         }
 
         Write-Verbose "[$($MyInvocation.MyCommand.Name)] $Uri"
@@ -44,14 +44,15 @@ function Get-DynatraceEntity {
 
     process {
         $splatParameters = @{
-            Uri = $uri
-            GetParameter = $GetParameter
+            Uri                  = $uri
+            GetParameter         = $GetParameter
             RestResponseProperty = 'entities'
         }
         $output = Invoke-DynatraceAPIMethod @splatParameters
         if ($OutputAsJson) {
             $output | ConvertTo-Json -Depth 6
-        } else {
+        }
+        else {
             $output
         }
     }

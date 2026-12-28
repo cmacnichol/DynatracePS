@@ -1,5 +1,5 @@
 function Get-DynatraceSettingsObject {
-<#
+    <#
     .SYNOPSIS
         Get settings object(s)
 
@@ -34,6 +34,12 @@ function Get-DynatraceSettingsObject {
     [CmdletBinding()]
     param(
         [string]$objectID,
+        [ArgumentCompleter({
+                param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameters)
+                (Get-DynatraceSettingsSchema).schemaId |
+                Where-Object { $_ -like "$wordToComplete*" } |
+                ForEach-Object { $_ }
+            })]
         [string[]]$SchemaIDs,
         [string[]]$scopes,
         [switch]$OutputAsJson
@@ -53,37 +59,42 @@ function Get-DynatraceSettingsObject {
     process {
 
         if ($SchemaIDs) {
-            $GetParameter = @{schemaIds = $SchemaIDs -join ','}
+            $GetParameter = @{schemaIds = $SchemaIDs -join ',' }
             $RestResponseProperty = 'items'
-        } elseif ($scopes) {
-            $GetParameter = @{scopes = $scopes -join ','}
+        }
+        elseif ($scopes) {
+            $GetParameter = @{scopes = $scopes -join ',' }
             $RestResponseProperty = 'items'
-        } elseif ($objectID) {
+        }
+        elseif ($objectID) {
             $uri = "$uri/$objectID"
             $GetParameter = $null
             $RestResponseProperty = $null
-        } else {
+        }
+        else {
             Write-Warning 'One of the following parameters must be used: -SchemaIds, -scopes, -objectID'
             Write-Warning 'Exiting...'
             return
         }
 
         $splatParameters += @{
-            Uri = $uri
-            GetParameter = $GetParameter
+            Uri                  = $uri
+            GetParameter         = $GetParameter
             RestResponseProperty = $RestResponseProperty
         }
 
         try {
             $output = Invoke-DynatraceAPIMethod @splatParameters
-        } catch {
+        }
+        catch {
             $_
             return
         }
         
         if ($OutputAsJson) {
             $output | ConvertTo-Json -Depth 10
-        } else {
+        }
+        else {
             $output
         }
     }

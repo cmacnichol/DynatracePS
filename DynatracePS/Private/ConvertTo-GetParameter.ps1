@@ -18,11 +18,12 @@ function ConvertTo-GetParameter {
         #
         if ('nextPageKey' -in $InputObject.Keys) {
             $value = $InputObject['nextPageKey']
-            $parameters += "nextPageKey=$($value)&"
-        } else {
+            $parameters += "nextPageKey=$([System.Uri]::EscapeDataString($value))&"
+        }
+        else {
             foreach ($key in $InputObject.Keys) {
                 $value = $InputObject[$key]
-                $parameters += "$key=$($value)&"
+                $parameters += "$key=$([System.Uri]::EscapeDataString($value))&"
             }
         }
         $parameters -replace ".$"

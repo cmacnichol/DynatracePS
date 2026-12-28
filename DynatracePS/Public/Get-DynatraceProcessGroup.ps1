@@ -1,5 +1,5 @@
 function Get-DynatraceProcessGroup {
-<#
+    <#
     .SYNOPSIS
         Get process groups in Dynatrace environment
 
