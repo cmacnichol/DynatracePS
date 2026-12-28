@@ -9,28 +9,28 @@
 @{
 
     # Script module or binary module file associated with this manifest.
-    RootModule = 'DynatracePS.psm1'
+    RootModule        = 'DynatracePS.psm1'
 
     # Version number of this module.
-    ModuleVersion = '0.1.22'
+    ModuleVersion     = '0.2.00'
 
     # Supported PSEditions
     # CompatiblePSEditions = @()
 
     # ID used to uniquely identify this module
-    GUID = '5de0ae72-378c-453e-997b-251203a13ef1'
+    GUID              = '5de0ae72-378c-453e-997b-251203a13ef1'
 
     # Author of this module
-    Author = 'joey.was@gmail.com'
+    Author            = 'joey.was@gmail.com'
 
     # Company or vendor of this module
-    CompanyName = 'joey.was@gmail.com'
+    CompanyName       = 'joey.was@gmail.com'
 
     # Copyright statement for this module
-    Copyright = '(c) 2022 joey.was@gmail.com'
+    Copyright         = '(c) 2022 joey.was@gmail.com'
 
     # Description of the functionality provided by this module
-    Description = 'PowerShell module to interact with Dynatrace SaaS API'
+    Description       = 'PowerShell module to interact with Dynatrace SaaS API'
 
     # Minimum version of the PowerShell engine required by this module
     PowerShellVersion = '3.0'
@@ -91,6 +91,7 @@
         'Get-DynatraceNotification',
         'Get-DynatraceQuota', 
         'Get-DynatraceHost',
+        'Get-DynatraceHostMonitoringMode',
         'Get-DynatraceHostProperty',
         'Get-DynatraceHostsInHostGroup',
         'Get-DynatraceHostGroup',
@@ -115,19 +116,27 @@
         'New-DynatraceManagementZone',
         'New-DynatraceMzRuleHostGroup',
         'Remove-DynatraceManagementZone',
+        'Remove-DynatraceTag',
         'Rename-DynatraceManagementZone',
         'Set-DynatracePSConfig',
-        'Update-DynatraceManagementZone'
+        'Set-DynatraceHostMonitoringMode',
+        'Update-DynatraceManagementZone',
+        'Invoke-DynatraceQuery',
+        'Set-DynatraceHostGroupName',
+        'Set-DynatraceTag',
+        'Set-DynatraceSettingsObject',
+        'Set-DynatraceActiveEnvironment',
+        'Get-DynatraceActiveEnvironment'
     )
 
     # Cmdlets to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no cmdlets to export.
-    CmdletsToExport = @()
+    CmdletsToExport   = @()
 
     # Variables to export from this module
     # VariablesToExport = @()
 
     # Aliases to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no aliases to export.
-    AliasesToExport = @()
+    AliasesToExport   = @()
 
     # DSC resources to export from this module
     # DscResourcesToExport = @()
@@ -140,20 +149,20 @@
 
     # Private data to pass to the module specified in RootModule/ModuleToProcess. 
     # This may also contain a PSData hashtable with additional module metadata used by PowerShell.
-    PrivateData = @{
+    PrivateData       = @{
 
         'TokenData' = @{}
 
-        PSData = @{
+        PSData      = @{
 
             # Tags applied to this module. These help with module discovery in online galleries.
-            Tags = @('Dynatrace','api','Linux')
+            Tags         = @('Dynatrace', 'api', 'Linux')
 
             # A URL to the license for this module.
-            LicenseUri = 'https://github.com/joeywas/DynatracePS/blob/main/LICENSE'
+            LicenseUri   = 'https://github.com/joeywas/DynatracePS/blob/main/LICENSE'
 
             # A URL to the main website for this project.
-            ProjectUri = 'https://github.com/joeywas/DynatracePS'
+            ProjectUri   = 'https://github.com/joeywas/DynatracePS'
 
             # A URL to an icon representing this module.
             # IconUri = ''
@@ -171,11 +180,11 @@
 
     } # End of PrivateData hashtable
 
-# HelpInfo URI of this module
-HelpInfoURI = 'https://github.com/joeywas/DynatracePS'
+    # HelpInfo URI of this module
+    HelpInfoURI       = 'https://github.com/joeywas/DynatracePS'
 
-# Default prefix for commands exported from this module. Override the default prefix using Import-Module -Prefix.
-# DefaultCommandPrefix = ''
+    # Default prefix for commands exported from this module. Override the default prefix using Import-Module -Prefix.
+    # DefaultCommandPrefix = ''
 
 }
 
