@@ -26,6 +26,20 @@ function Get-DynatraceHostGroup {
         Return the full, unprocessed API response instead of just the host group records.
         Cannot be used with -OutputAsJson.
 
+    .PARAMETER DisplayName
+        Return host groups whose name equals this value. Accepts pipeline input by property name.
+
+    .PARAMETER Match
+        With -DisplayName, return host groups whose name contains the value.
+
+    .PARAMETER EntityId
+        Return the host group with this entity ID. Accepts pipeline input by property name.
+
+    .EXAMPLE
+        Get-DynatraceHostGroup -DisplayName 'Production' -Match
+
+        Get host groups whose name contains Production
+
     .EXAMPLE
         Get-DynatraceHostGroup
 
@@ -55,9 +69,20 @@ function Get-DynatraceHostGroup {
         https://docs.dynatrace.com/docs/dynatrace-api/environment-api/grail/query
 #>
 
-    [CmdletBinding()]
+    [CmdletBinding(DefaultParameterSetName = 'ByDisplayName')]
     param(
+        [Parameter(ParameterSetName = 'ByDisplayName', ValueFromPipelineByPropertyName)]
+        [string]$DisplayName,
+
+        [Parameter(ParameterSetName = 'ByDisplayName')]
+        [switch]$Match,
+
+        [Parameter(ParameterSetName = 'ByEntityId', ValueFromPipelineByPropertyName)]
+        [Alias('id')]
+        [string]$EntityId,
+
         [switch]$OutputAsJson,
+
         [switch]$Raw
     )
 
@@ -68,6 +93,21 @@ function Get-DynatraceHostGroup {
 
     process {
         $dqlQuery = 'fetch dt.entity.host_group'
+
+        if ($DisplayName) {
+            if ($Match) {
+                $dqlQuery += " | filter contains(entity.name, `"$DisplayName`")"
+                Write-Verbose "[$($MyInvocation.MyCommand.Name)] Partial match by DisplayName: $DisplayName"
+            }
+            else {
+                $dqlQuery += " | filter entity.name == `"$DisplayName`""
+                Write-Verbose "[$($MyInvocation.MyCommand.Name)] Exact match by DisplayName: $DisplayName"
+            }
+        }
+        elseif ($EntityId) {
+            $dqlQuery += " | filter id == `"$EntityId`""
+            Write-Verbose "[$($MyInvocation.MyCommand.Name)] Filtering by EntityId: $EntityId"
+        }
 
         Write-Verbose "[$($MyInvocation.MyCommand.Name)] DQL: $dqlQuery"
 
